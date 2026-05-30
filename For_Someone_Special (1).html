@@ -1,0 +1,114 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For Someone Special</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .page {
+    display: none;
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: fade 0.5s ease;
+  }
+  .page.active {
+    display: block;
+  }
+  h1 {
+    color: #ff4d6d;
+  }
+  p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #444;
+  }
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+  button:hover {
+    background: #e6395d;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page active">
+    <h1>Welcome, Someone Really Special</h1>
+    <button onclick="nextPage()">Proceed</button>
+  </div>
+  <div class="page">
+    <h1>Do You Want To Proceed?</h1>
+    <button onclick="nextPage()">Yes</button>
+  </div>
+  <div class="page">
+    <h1>Please… You Can Proceed</h1>
+    <p>Maybe this is just a few words, but they are truly from my heart.</p>
+    <button onclick="nextPage()">Proceed</button>
+  </div>
+  <div class="page">
+    <h1>A Little Sorry From My Side</h1>
+    <p>
+      Maybe I am the one who irritates you the most… and honestly, I never wanted that.<br /><br />
+      I always tried to make things better, tried to stay close without making you uncomfortable… but somehow, I always fail.<br /><br />
+      If I ever made you upset, then I’m really sorry for that.
+    </p>
+    <button onclick="nextPage()">Next</button>
+  </div>
+  <div class="page">
+    <h1>Maybe In Another Life</h1>
+    <p>
+      If destiny ever gives me another life… then maybe I would want to meet you again.<br /><br />
+      Not even as anything special… just as your best friend would be enough for me.
+    </p>
+    <button onclick="nextPage()">Next</button>
+  </div>
+  <div class="page">
+    <h1>Thank You</h1>
+    <p>
+      Thank you for always giving your precious time to me.<br /><br />
+      If someday you feel comfortable talking again, I’ll always reply happily.
+    </p>
+  </div>
+  <script>
+    let currentPage = 0;
+    const pages = document.querySelectorAll('.page');
+    function nextPage() {
+      pages[currentPage].classList.remove('active');
+      currentPage++;
+      if (currentPage < pages.length) {
+        pages[currentPage].classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
